@@ -75,6 +75,7 @@ export const AUTHORED_THEMES = [
     { id: 'tasks-deep-work', label: 'Deep Work' },
     { id: 'tasks-legal-pad', label: 'Legal Pad' },
     { id: 'tessera-keycard', label: 'Keycard' },
+    { id: 'vigil-first-light', label: 'First Light' },
     { id: 'vigil-night-watch', label: 'Night Watch' },
     { id: 'voyage-field-guide', label: 'Field Guide' },
 ] as const;
@@ -495,6 +496,12 @@ export const AUTHORED_THEME_CONFIGS: ThemeConfig[] = [
         recommendedApps: ['Tessera'],
     },
     {
+        value: 'vigil-first-light',
+        label: 'First Light',
+        fontUrl: 'https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:ital,wght@0,500;0,600;1,500&display=swap',
+        recommendedApps: ['Vigil'],
+    },
+    {
         value: 'vigil-night-watch',
         label: 'Night Watch',
         fontUrl: 'https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:ital,wght@0,500;0,600;1,500&display=swap',
@@ -542,6 +549,7 @@ export const AUTHORED_LIGHT_THEMES: readonly string[] = [
     'seeds-blossom',
     'tasks-legal-pad',
     'tessera-keycard',
+    'vigil-first-light',
     'voyage-field-guide',
 ];
 
@@ -1081,6 +1089,14 @@ export const AUTHORED_PREVIEW_PALETTES: Readonly<Record<string, Readonly<Record<
         '--card-background-color': '#ffffff',
         '--header-background-color': '#ffffff',
         '--header-border-bottom-color': 'rgba(12, 20, 16, 0.08)',
+    },
+    'vigil-first-light': {
+        '--body-background': '#eef1f6',
+        '--body-accent-color': '#3a479f',
+        '--body-color-muted': '#59637a',
+        '--card-background-color': '#ffffff',
+        '--header-background-color': '#fafbfd',
+        '--header-border-bottom-color': 'rgba(31, 39, 55, 0.09)',
     },
     'vigil-night-watch': {
         '--body-background': '#0b0f17',
