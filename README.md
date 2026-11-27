@@ -154,6 +154,28 @@ build their tokens through the `_profile-theme` mixin rather than declaring them
 The build fails if a theme is missing any of the six preview tokens, so a new theme cannot
 ship with a broken swatch.
 
+## App version manifest
+
+`@memobit/themes/vite` also ships `memobitVersion`, which every Memobit app uses to stamp its build.
+It lives here because every app already loads this package's Vite entry.
+
+```ts
+import { memobitThemes, memobitVersion } from '@memobit/themes/vite';
+
+export default defineConfig({
+    plugins: [react(), memobitThemes({ root: import.meta.dirname }), memobitVersion({ root: import.meta.dirname })],
+});
+```
+
+- **Build number.** `.build-number` in `root` holds it. Each dev-server start raises it, and a build ships
+  the current number, so the build matches what was last run in dev. `vite preview` leaves it alone.
+- **Globals.** `__APP_VERSION__` (the build number), `__APP_COMMIT__` (git short hash) and
+  `__APP_BUILD_DATE__` (ISO date), as `initVersionInfo` expects. The app still declares them in its
+  `vite-env.d.ts`.
+- **`version.json`.** The build writes `{ "app", "commit", "buildDate" }` next to `index.html`, and the dev
+  server answers `/version.json` with the same values. Nexus reads it to show each app's Dev, Build and Live
+  versions.
+
 ## License
 
 Apache-2.0

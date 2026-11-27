@@ -1,5 +1,6 @@
+import { execSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { readdirSync, readFileSync } from 'node:fs';
+import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { dirname, join } from 'node:path';
 
@@ -122,6 +123,118 @@ export const memobitThemes = (options: MemobitThemesOptions = {}): ThemePlugin =
             for (const [name, source] of themes) {
                 this.emitFile({ type: 'asset', fileName: `${THEME_ASSET_DIR}/${name}.css`, source });
             }
+        },
+    };
+};
+
+interface VersionPlugin {
+    name: string;
+    config(config: unknown, env: { command: 'build' | 'serve'; isPreview?: boolean }): { define: Record<string, string> };
+    configureServer(server: {
+        middlewares: {
+            use(handler: (req: { url?: string }, res: ServerResponse, next: () => void) => void): void;
+        };
+    }): void;
+    generateBundle(this: { emitFile(file: { type: 'asset'; fileName: string; source: string }): void }): void;
+}
+
+export interface MemobitVersionOptions {
+    /** App root: holds `.build-number` and is where git is asked for the commit. Defaults to the current directory. */
+    root?: string;
+}
+
+/** What `version.json` holds. `app` is the build number, the same value as `__APP_VERSION__`. */
+export interface MemobitVersionManifest {
+    app: string;
+    commit: string;
+    buildDate: string;
+}
+
+export const VERSION_MANIFEST_FILE = 'version.json';
+
+const readBuildNumber = (path: string): number => {
+    try {
+        const value = Number(readFileSync(path, 'utf8').trim());
+
+        return Number.isInteger(value) && value > 0 ? value : 0;
+    } catch {
+        return 0;
+    }
+};
+
+// A dev-server start raises the number, and a build ships the number the last dev session ran, so the build
+// matches what was tested. A project that never ran dev starts at 1 on its first build.
+const nextBuildNumber = (root: string, raise: boolean): number => {
+    const path = join(root, '.build-number');
+    const current = readBuildNumber(path);
+
+    if (!raise && current > 0) {
+        return current;
+    }
+
+    const next = current + 1;
+
+    writeFileSync(path, `${next}\n`);
+
+    return next;
+};
+
+const readCommit = (root: string): string => {
+    try {
+        return execSync('git rev-parse --short HEAD', { cwd: root, stdio: ['ignore', 'pipe', 'ignore'] })
+            .toString()
+            .trim();
+    } catch {
+        return 'unknown';
+    }
+};
+
+/**
+ * Stamps the app with its build number, commit and build date, and publishes them as `version.json`.
+ *
+ * The values reach the app through the `__APP_VERSION__`, `__APP_COMMIT__` and `__APP_BUILD_DATE__` globals.
+ * The build also writes `version.json` next to `index.html`, and the dev server answers `/version.json` with
+ * the same JSON, so a tool can read an app's version from disk, from its dev server or from the live site
+ * without searching its bundles.
+ */
+export const memobitVersion = (options: MemobitVersionOptions = {}): VersionPlugin => {
+    const { root = process.cwd() } = options;
+    let manifest: MemobitVersionManifest = { app: '0', commit: 'unknown', buildDate: '' };
+
+    return {
+        name: 'memobit-version',
+
+        config(_config, { command, isPreview }) {
+            // `vite preview` serves an existing build, so it must not raise the number.
+            const app = String(nextBuildNumber(root, command === 'serve' && !isPreview));
+
+            manifest = { app, commit: readCommit(root), buildDate: new Date().toISOString() };
+
+            return {
+                define: {
+                    __APP_VERSION__: JSON.stringify(manifest.app),
+                    __APP_COMMIT__: JSON.stringify(manifest.commit),
+                    __APP_BUILD_DATE__: JSON.stringify(manifest.buildDate),
+                },
+            };
+        },
+
+        configureServer(server) {
+            server.middlewares.use((req, res, next) => {
+                if ((req.url ?? '').split('?')[0] !== `/${VERSION_MANIFEST_FILE}`) {
+                    next();
+
+                    return;
+                }
+
+                res.setHeader('Content-Type', 'application/json');
+                res.setHeader('Cache-Control', 'no-store');
+                res.end(JSON.stringify(manifest));
+            });
+        },
+
+        generateBundle() {
+            this.emitFile({ type: 'asset', fileName: VERSION_MANIFEST_FILE, source: `${JSON.stringify(manifest, null, 4)}\n` });
         },
     };
 };
