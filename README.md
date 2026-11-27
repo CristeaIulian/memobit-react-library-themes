@@ -169,6 +169,8 @@ export default defineConfig({
 
 - **Build number.** `.build-number` in `root` holds it. Each dev-server start raises it, and a build ships
   the current number, so the build matches what was last run in dev. `vite preview` leaves it alone.
+- **Commit.** `git rev-parse --short HEAD` in `root`. A build without git (a Docker image) passes it in:
+  `memobitVersion({ root, commit: process.env.APP_COMMIT })`.
 - **Globals.** `__APP_VERSION__` (the build number), `__APP_COMMIT__` (git short hash) and
   `__APP_BUILD_DATE__` (ISO date), as `initVersionInfo` expects. The app still declares them in its
   `vite-env.d.ts`.

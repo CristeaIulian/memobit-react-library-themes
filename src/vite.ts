@@ -141,6 +141,8 @@ interface VersionPlugin {
 export interface MemobitVersionOptions {
     /** App root: holds `.build-number` and is where git is asked for the commit. Defaults to the current directory. */
     root?: string;
+    /** Used instead of asking git, for a build that has no git (a Docker image). Empty or `unknown` falls back to git. */
+    commit?: string;
 }
 
 /** What `version.json` holds. `app` is the build number, the same value as `__APP_VERSION__`. */
@@ -198,7 +200,7 @@ const readCommit = (root: string): string => {
  * without searching its bundles.
  */
 export const memobitVersion = (options: MemobitVersionOptions = {}): VersionPlugin => {
-    const { root = process.cwd() } = options;
+    const { root = process.cwd(), commit } = options;
     let manifest: MemobitVersionManifest = { app: '0', commit: 'unknown', buildDate: '' };
 
     return {
@@ -208,7 +210,7 @@ export const memobitVersion = (options: MemobitVersionOptions = {}): VersionPlug
             // `vite preview` serves an existing build, so it must not raise the number.
             const app = String(nextBuildNumber(root, command === 'serve' && !isPreview));
 
-            manifest = { app, commit: readCommit(root), buildDate: new Date().toISOString() };
+            manifest = { app, commit: commit && commit !== 'unknown' ? commit : readCommit(root), buildDate: new Date().toISOString() };
 
             return {
                 define: {
