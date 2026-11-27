@@ -191,5 +191,9 @@ export const deriveOverrides = (theme: AuthoredTheme): Record<string, string> =>
         });
     }
 
+    for (const [prefix, colour] of Object.entries(theme.ratings ?? {})) {
+        overrides[`--rating-color-${prefix}`] = colour;
+    }
+
     return overrides;
 };

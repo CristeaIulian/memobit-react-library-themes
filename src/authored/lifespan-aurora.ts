@@ -39,6 +39,8 @@ export const lifespanAurora: AuthoredTheme = {
     success: { solid: '#c8e021', hover: '#b5cc1a', mark: '#c8e021', text: '#4a6610', onSolid: '#0e0e0c' },
     warning: { solid: '#8a671b', hover: '#735616', mark: '#c49a3f', text: '#7a5c18' },
     danger: { solid: '#b3261e', hover: '#961f19', mark: '#d63a2c', text: '#a3231b' },
+    // The coral accent sits next to the danger red, so a value that is fine but below target takes a calm dusk blue.
+    ratings: { info: '#376e9c' },
     onSolid: '#fbf8f1',
     selection: 'ink',
     toasts: 'soft',

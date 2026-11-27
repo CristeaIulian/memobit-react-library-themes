@@ -109,6 +109,11 @@ export interface AuthoredTheme {
     onSolid: string;
     /** Progress bar fills, when a bar should not take its tone's mark. */
     progress?: { info?: string; success?: string; warning?: string; danger?: string };
+    /**
+     * Rating colours (a value's level in stat cards and ratings), when a level should not take its tone's mark.
+     * For a theme whose accent sits too close to its danger: "info" (fine, below target) would read as an alarm.
+     */
+    ratings?: { info?: string; success?: string; warning?: string; danger?: string };
 
     // Voice.
     selection: SelectionStyle;

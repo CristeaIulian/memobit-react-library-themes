@@ -40,6 +40,8 @@ export const lifespanLongEvening: AuthoredTheme = {
     success: { solid: '#4a6916', hover: '#577a1b', mark: '#b3cf3a', text: '#c3d95e' },
     warning: { solid: '#87651a', hover: '#9b7520', mark: '#d9b25a', text: '#e3c172' },
     danger: { solid: '#ad2f29', hover: '#c13b34', mark: '#f07a70', text: '#f4928a' },
+    // The coral accent sits next to the danger red, so a value that is fine but below target takes a calm dusk blue.
+    ratings: { info: '#86b8d9' },
     onSolid: '#fbf8f1',
     selection: 'soft',
     toasts: 'soft',
