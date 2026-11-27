@@ -5,7 +5,7 @@ export const healthIqSignal: AuthoredTheme = {
     label: 'Signal',
     description:
         'Vital Signal attuned: a monitor glowing in a dark room, deep teal-black panels, a steady cyan trace for actions and Syne headings. Muted text and button colours are lifted so they read.',
-    apps: ['Health-IQ'],
+    apps: ['Health-IQ', 'Lifespan'],
     scheme: 'dark',
     fonts: {
         body: "'Space Grotesk', 'DM Sans', sans-serif",

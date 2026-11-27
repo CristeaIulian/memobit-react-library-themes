@@ -5,7 +5,7 @@ export const vigilFirstLight: AuthoredTheme = {
     label: 'First Light',
     description:
         "Night Watch's daytime companion: the same room at dawn, cool blue-grey paper with a faint periwinkle glow, slate ink, and the periwinkle accent deepened to indigo so it reads on white while staying clear of the green, amber, red and grey that mark health on the body map. Plex Serif titles over Plex Sans.",
-    apps: ['Vigil'],
+    apps: ['Vigil', 'Lifespan'],
     scheme: 'light',
     fonts: {
         body: "'IBM Plex Sans', 'Segoe UI', sans-serif",

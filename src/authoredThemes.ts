@@ -186,13 +186,13 @@ export const AUTHORED_THEME_CONFIGS: ThemeConfig[] = [
         value: 'health-iq-lab-glass',
         label: 'Lab Glass',
         fontUrl: 'https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Syne:wght@500;600;700&display=swap',
-        recommendedApps: ['Health-IQ'],
+        recommendedApps: ['Health-IQ', 'Lifespan'],
     },
     {
         value: 'health-iq-signal',
         label: 'Signal',
         fontUrl: 'https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap',
-        recommendedApps: ['Health-IQ'],
+        recommendedApps: ['Health-IQ', 'Lifespan'],
     },
     {
         value: 'holdings-ledger',
@@ -499,13 +499,13 @@ export const AUTHORED_THEME_CONFIGS: ThemeConfig[] = [
         value: 'vigil-first-light',
         label: 'First Light',
         fontUrl: 'https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:ital,wght@0,500;0,600;1,500&display=swap',
-        recommendedApps: ['Vigil'],
+        recommendedApps: ['Vigil', 'Lifespan'],
     },
     {
         value: 'vigil-night-watch',
         label: 'Night Watch',
         fontUrl: 'https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:ital,wght@0,500;0,600;1,500&display=swap',
-        recommendedApps: ['Vigil'],
+        recommendedApps: ['Vigil', 'Lifespan'],
     },
     {
         value: 'voyage-field-guide',

@@ -5,7 +5,7 @@ export const vigilNightWatch: AuthoredTheme = {
     label: 'Night Watch',
     description:
         'Keeping watch over the family at night: a quiet blue-black room with a faint moonlit glow, neutral silver text, and a periwinkle accent chosen to stay out of the way of the green, amber, red and grey that mark health on the body map. Plex Serif titles over Plex Sans.',
-    apps: ['Vigil'],
+    apps: ['Vigil', 'Lifespan'],
     scheme: 'dark',
     fonts: {
         body: "'IBM Plex Sans', 'Segoe UI', sans-serif",

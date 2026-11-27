@@ -5,7 +5,7 @@ export const healthIqLabGlass: AuthoredTheme = {
     label: 'Lab Glass',
     description:
         "Signal's daylight sibling: clean lab glass on a pale mint wash, a calm sea-teal for actions, an olive green for significant findings, and the same Syne headings.",
-    apps: ['Health-IQ'],
+    apps: ['Health-IQ', 'Lifespan'],
     scheme: 'light',
     fonts: {
         body: "'IBM Plex Sans', 'Helvetica Neue', sans-serif",

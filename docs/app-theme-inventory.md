@@ -24,6 +24,7 @@ Rows marked Done list the app's new themes: the light one it starts on, then its
 | readout | readout-highlighter | readout-night-reader | 3.34.0 / 2.1.0 | **Done** in 2.1.0 (new light + dark) |
 | pocket | pocket-receipt | pocket-chip | 3.34.0 / 2.1.0 | **Done** in 2.1.0 (new light + dark) |
 | vigil | vigil-first-light | vigil-night-watch | 4.5.0 / 3.3.0 | **Done**: Night Watch (dark, 3.2.0, new app 2026-11-16) and First Light, its light companion (3.3.0); the periwinkle accent, deepened to indigo in the light one, stays clear of the green / amber / red / grey body-map states |
+| lifespan (Online, new 2026-11-25: Vigil, Health IQ and Lifespan in one app) | vigil-first-light | vigil-night-watch, health-iq-lab-glass, health-iq-signal, lifespan-aurora, lifespan-long-evening | 4.5.0 / 3.3.1 | **Done**: no theme of its own; it brings the six themes of the three apps it merges (3.3.1 recommends all six for it) and names Vigil's First Light as its default, since the registry would otherwise start it on the first match, Lab Glass |
 | tasks | tasks-legal-pad | tasks-deep-work | 3.34.0 / 2.1.0 | **Done** in 2.1.0 (Slate Focus taken further, light + dark) |
 | quiz-lab | quiz-lab-whiteboard | quiz-lab-chalkboard | 3.19.1 / 1.0.3 | **Done** in 2.3.0 (Chalk & Circuit attuned + new light); app bump pending |
 | pulse | pulse-ivory | pulse-night-chart | 3.19.1 / 1.0.3 | **Done** in 2.2.0 (Ivory Serif attuned + new dark); live |
@@ -46,7 +47,7 @@ Rows marked Done list the app's new themes: the light one it starts on, then its
 |---|---|---|---|---|
 | iot | iot-wall-panel | iot-harbor | 3.25.0 / 1.4.0 | **Done** in 2.3.0 (Circuit Harbor attuned) |
 | global-pulse | global-pulse-atlas-paper | global-pulse-orbital | 3.19.1 / 1.0.3 | **Done** in 2.3.0 (Orbital Night attuned, glow kept); theme is hardcoded |
-| lifespan | lifespan-aurora | lifespan-long-evening | 3.19.1 / 1.0.3 | **Done** in 2.3.0 (Vital Aurora attuned) |
+| lifespan_v1 (Local Tools; the old Lifespan, until retired) | lifespan-aurora | lifespan-long-evening | 3.19.1 / 1.0.3 | **Done** in 2.3.0 (Vital Aurora attuned) |
 | health-iq | health-iq-lab-glass | health-iq-signal | 3.19.1 / 1.0.3 | **Done** in 2.3.0 (Vital Signal attuned) |
 | network-audit | network-audit-report | signal-clarity | 3.36.0 / 2.4.0 | **Done**: new light in 2.3.0; the dark is classic Signal Clarity again since 2.4.0 |
 | realestate-crawler | realestate-blueprint | realestate-night-plan | 3.19.1 / 1.0.3 | **Done** in 2.3.0 (Blueprint Clay attuned) |
