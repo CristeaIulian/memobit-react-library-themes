@@ -32,7 +32,7 @@ export const sandyParchment: AuthoredTheme = {
     hover: '#ead8ae',
     track: '#e4d4a7',
     stripe: '#efe0bd',
-    overlay: 'rgba(255, 248, 230, 0.72)',
+    overlay: 'rgba(255, 248, 230, 0.95)',
 
     divider: 'rgba(90, 68, 34, 0.18)',
     border: 'rgba(88, 67, 34, 0.22)',
