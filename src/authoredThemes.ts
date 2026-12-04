@@ -47,6 +47,8 @@ export const AUTHORED_THEMES = [
     { id: 'nexus-console', label: 'Console' },
     { id: 'nexus-switchboard', label: 'Switchboard' },
     { id: 'nutritrack-fresh-market', label: 'Fresh Market' },
+    { id: 'nutritrack-tally-daylight', label: 'Daylight' },
+    { id: 'nutritrack-tally-night-shift', label: 'Night Shift' },
     { id: 'nutritrack-verdant', label: 'Verdant' },
     { id: 'pinhole-darkroom', label: 'Darkroom' },
     { id: 'pinhole-lightbox', label: 'Lightbox' },
@@ -328,6 +330,18 @@ export const AUTHORED_THEME_CONFIGS: ThemeConfig[] = [
         recommendedApps: ['NutriTrack'],
     },
     {
+        value: 'nutritrack-tally-daylight',
+        label: 'Daylight',
+        fontUrl: 'https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap',
+        recommendedApps: ['NutriTrack'],
+    },
+    {
+        value: 'nutritrack-tally-night-shift',
+        label: 'Night Shift',
+        fontUrl: 'https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap',
+        recommendedApps: ['NutriTrack'],
+    },
+    {
         value: 'nutritrack-verdant',
         label: 'Verdant',
         fontUrl:
@@ -536,6 +550,7 @@ export const AUTHORED_LIGHT_THEMES: readonly string[] = [
     'network-audit-report',
     'nexus-console',
     'nutritrack-fresh-market',
+    'nutritrack-tally-daylight',
     'pinhole-lightbox',
     'pocket-receipt',
     'pulse-ivory',
@@ -873,6 +888,22 @@ export const AUTHORED_PREVIEW_PALETTES: Readonly<Record<string, Readonly<Record<
         '--card-background-color': '#ffffff',
         '--header-background-color': '#ffffff',
         '--header-border-bottom-color': 'rgba(15, 29, 20, 0.08)',
+    },
+    'nutritrack-tally-daylight': {
+        '--body-background': '#f3f4f1',
+        '--body-accent-color': '#0e7c66',
+        '--body-color-muted': '#5a616b',
+        '--card-background-color': '#ffffff',
+        '--header-background-color': '#ffffff',
+        '--header-border-bottom-color': '#ecedea',
+    },
+    'nutritrack-tally-night-shift': {
+        '--body-background': '#0d0f12',
+        '--body-accent-color': '#c8f25a',
+        '--body-color-muted': '#98a1ae',
+        '--card-background-color': '#161a20',
+        '--header-background-color': '#11151a',
+        '--header-border-bottom-color': '#20252d',
     },
     'nutritrack-verdant': {
         '--body-background': '#0b1310',

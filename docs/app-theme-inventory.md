@@ -37,7 +37,7 @@ Rows marked Done list the app's new themes: the light one it starts on, then its
 | garage | garage-workshop | garage-night-drive, garage-redline | 3.19.1 / 1.0.3 | **Done** in 2.2.0 (recreated light + dark, Carbon Velocity attuned as Redline); live |
 | basket | basket-greenmarket | basket-emerald | 3.30.0 / 1.0.3 | **Done** in 2.3.0 (Cyber Forest attuned + new light); app bump pending |
 | hub | hub-shallows | hub-deep-water | 3.19.1 / 1.0.3 | **Done** in 2.2.0 (Ocean Depths attuned + new light); live |
-| nutritrack | nutritrack-fresh-market | nutritrack-verdant | 3.19.1 / 1.0.3 | **Done** in 2.2.0 (Verdant Pulse attuned + new light); live |
+| nutritrack | nutritrack-fresh-market | nutritrack-verdant | 3.19.1 / 1.0.3 | **Done** in 2.2.0 (Verdant Pulse attuned + new light); live. 3.6.0 adds the redesign pair nutritrack-tally-daylight / nutritrack-tally-night-shift (recommended; Fresh Market stays the default) |
 | iuliancristea | resume-letterpress | resume-graphite | 3.19.1 / 1.0.3 | **Done** in 2.3.0 for the admin (new light + dark); the public CV look is still open; app bump pending |
 | react-showcase | luna | — | 3.19.1 / 1.0.3 | Keep all themes (it is the theme gallery) |
 

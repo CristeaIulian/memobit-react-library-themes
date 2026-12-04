@@ -48,7 +48,9 @@ export interface AuthoredTheme {
         body: string;
         /** Titles. One font is a valid theme. */
         display?: string;
-        /** Google Fonts URL loading both. Without it, fonts load from the classic theme's THEME_CONFIGS entry. */
+        /** Numbers and code. Without it, the system monospace stack. */
+        mono?: string;
+        /** Google Fonts URL loading them all. Without it, fonts load from the classic theme's THEME_CONFIGS entry. */
         url?: string;
     };
 

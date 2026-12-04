@@ -76,7 +76,7 @@ export const deriveRoles = (theme: AuthoredTheme): Record<string, string> => {
 
         '--font-body': theme.fonts.body,
         '--font-display': theme.fonts.display ?? theme.fonts.body,
-        '--font-mono': "ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace",
+        '--font-mono': theme.fonts.mono ?? "ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace",
         ...card,
         '--label-weight': String(theme.labels?.weight ?? 600),
         '--label-transform': theme.labels?.transform ?? 'none',

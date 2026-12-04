@@ -45,7 +45,7 @@ export const unloadedFonts = (theme: AuthoredTheme, urls: (string | undefined)[]
         urls.flatMap(url => (url === undefined ? [] : [...url.matchAll(/family=([^:&]+)/g)].map(match => decodeURIComponent(match[1].replace(/\+/g, ' ')))))
     );
 
-    return [theme.fonts.body, theme.fonts.display]
+    return [theme.fonts.body, theme.fonts.display, theme.fonts.mono]
         .flatMap(stack => (stack === undefined ? [] : [firstFamily(stack)]))
         .filter(family => !GENERIC_FONTS.test(family) && !loaded.has(family));
 };
