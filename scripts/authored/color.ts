@@ -39,7 +39,10 @@ const toLinearSrgb = (color: Oklch): Vec3 => {
 const toLinear = (channel: number): number => (channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4);
 
 const fromSrgb = (red: number, green: number, blue: number): Oklch => {
-    const [r, g, b] = [red, green, blue].map(toLinear);
+    const channels = [red, green, blue].map(toLinear);
+    const r = channels[0];
+    const g = channels[1];
+    const b = channels[2];
     const l = Math.cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b);
     const m = Math.cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b);
     const s = Math.cbrt(0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b);
@@ -70,7 +73,10 @@ export const parseColor = (value: string): ParsedColor | null => {
 
     if (hex !== null) {
         const digits = hex[1].length === 3 ? [...hex[1]].map(digit => digit + digit).join('') : hex[1];
-        const [red, green, blue] = [0, 2, 4].map(i => parseInt(digits.slice(i, i + 2), 16) / 255);
+        const channels = [0, 2, 4].map(i => parseInt(digits.slice(i, i + 2), 16) / 255);
+        const red = channels[0];
+        const green = channels[1];
+        const blue = channels[2];
 
         return { color: fromSrgb(red, green, blue), alpha: hex[2] === undefined ? 1 : parseInt(hex[2], 16) / 255 };
     }
@@ -102,13 +108,19 @@ export const over = (top: ParsedColor, base: Oklch): Oklch => {
 
     const upper = toLinearSrgb(top.color).map(toGamma);
     const lower = toLinearSrgb(base).map(toGamma);
-    const [red, green, blue] = upper.map((channel, i) => channel * top.alpha + lower[i] * (1 - top.alpha));
+    const channels = upper.map((channel, i) => channel * top.alpha + lower[i] * (1 - top.alpha));
+    const red = channels[0];
+    const green = channels[1];
+    const blue = channels[2];
 
     return fromSrgb(red, green, blue);
 };
 
 const luminance = (color: Oklch): number => {
-    const [r, g, b] = toLinearSrgb(color).map(channel => Math.min(1, Math.max(0, channel)));
+    const channels = toLinearSrgb(color).map(channel => Math.min(1, Math.max(0, channel)));
+    const r = channels[0];
+    const g = channels[1];
+    const b = channels[2];
 
     return 0.2126 * r + 0.7152 * g + 0.0722 * b;
 };
