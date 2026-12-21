@@ -40,6 +40,7 @@ Rows marked Done list the app's new themes: the light one it starts on, then its
 | nutritrack | nutritrack-fresh-market | nutritrack-verdant | 3.19.1 / 1.0.3 | **Done** in 2.2.0 (Verdant Pulse attuned + new light); live. 3.6.0 adds the redesign pair nutritrack-tally-daylight / nutritrack-tally-night-shift (recommended; Fresh Market stays the default) |
 | iuliancristea | resume-letterpress | resume-graphite | 3.19.1 / 1.0.3 | **Done** in 2.3.0 for the admin (new light + dark); the public CV look is still open; app bump pending |
 | kinetic | kinetic-daybreak | kinetic-forge | 4.20.1 / 3.6.0 | **Done** in 3.7.0 (new app; light teal + dark amber from its mocks) |
+| glance | glance-clear-day | glance-lookout | 4.24.0 / 3.8.0 | **Done** in 3.8.0 (new app; blue accent doubles as the info mark, so amber and red are the only warm colours) |
 | react-showcase | luna | — | 3.19.1 / 1.0.3 | Keep all themes (it is the theme gallery) |
 
 ## Local Tools
