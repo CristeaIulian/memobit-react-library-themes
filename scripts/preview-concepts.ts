@@ -82,13 +82,14 @@ const swatches = (theme: AuthoredTheme): string =>
 // In the order the samples list them, which is the batch's order. While drafts exist, only
 // their apps are shown, so the page is about the batch waiting for a decision.
 const hasDrafts = concepts.some(concept => concept.draft);
-const unsampled = [...new Set(concepts.map(concept => concept.app))].filter(appName => !(appName in appSamples));
+const shown = concepts.filter(concept => !hasDrafts || concepts.some(other => other.draft && other.app === concept.app));
+const unsampled = [...new Set(shown.map(concept => concept.app))].filter(appName => !(appName in appSamples));
 
 if (unsampled.length > 0) {
     throw new Error(`No sample content for ${unsampled.join(', ')} in scripts/authored/samples/`);
 }
 
-const apps = Object.keys(appSamples).filter(appName => concepts.some(concept => concept.app === appName && (!hasDrafts || concept.draft)));
+const apps = Object.keys(appSamples).filter(appName => shown.some(concept => concept.app === appName));
 const sheets: string[] = [];
 const fontLinks = new Set<string>();
 const sections: string[] = [];

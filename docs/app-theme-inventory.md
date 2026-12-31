@@ -41,6 +41,8 @@ Rows marked Done list the app's new themes: the light one it starts on, then its
 | iuliancristea | resume-letterpress | resume-graphite | 3.19.1 / 1.0.3 | **Done** in 2.3.0 for the admin (new light + dark); the public CV look is still open; app bump pending |
 | kinetic | kinetic-daybreak | kinetic-forge | 4.20.1 / 3.6.0 | **Done** in 3.7.0 (new app; light teal + dark amber from its mocks) |
 | glance | glance-clear-day | glance-lookout | 4.24.0 / 3.8.0 | **Done** in 3.8.0 (new app; blue accent doubles as the info mark, so amber and red are the only warm colours) |
+| horizon | horizon-early-tide | horizon-blue-hour | 4.35.0 / 3.9.0 | **Done** in 3.9.0 (new app; the sky at sunrise, navy with an apricot mark) |
+| spark | spark-bright-idea | spark-night-storm | 4.36.0 / 3.9.0 | **Done** in 3.9.0 (new app; yellow buttons with dark text, indigo or lilac links, warnings in orange so they don't look like the accent) |
 | react-showcase | luna | — | 3.19.1 / 1.0.3 | Keep all themes (it is the theme gallery) |
 
 ## Local Tools
